@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SharePlate - Share Food, Not Waste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root, .theme-dark {
+        --color-primary: #111827;
+        --color-secondary: #1F2937;
+        --color-tertiary: #374151;
+        --color-text-primary: #F9FAFB;
+        --color-text-secondary: #9CA3AF;
+        --color-text-inverted: #FFFFFF;
+        --color-accent: #10B981;
+        --color-accent-hover: #34D399;
+        --color-accent-secondary: #3B82F6;
+        --color-accent-secondary-hover: #60A5FA;
+        --color-border: #374151;
+        --color-danger: #EF4444;
+        --color-danger-hover: #F87171;
+        --color-warning: #FBBF24;
+        --color-success: #22C55E;
+        --color-info: #3B82F6;
+        --color-shadow: rgba(0, 0, 0, 0.5);
+      }
+      .theme-light {
+        --color-primary: #F3F4F6;
+        --color-secondary: #FFFFFF;
+        --color-tertiary: #E5E7EB;
+        --color-text-primary: #111827;
+        --color-text-secondary: #6B7280;
+        --color-text-inverted: #FFFFFF;
+        --color-accent: #059669;
+        --color-accent-hover: #10B981;
+        --color-accent-secondary: #2563EB;
+        --color-accent-secondary-hover: #3B82F6;
+        --color-border: #D1D5DB;
+        --color-danger: #DC2626;
+        --color-danger-hover: #EF4444;
+        --color-warning: #F59E0B;
+        --color-success: #16A34A;
+        --color-info: #2563EB;
+        --color-shadow: rgba(0, 0, 0, 0.1);
+      }
+      .theme-ocean {
+        --color-primary: #0B192F;
+        --color-secondary: #172A45;
+        --color-tertiary: #304A6D;
+        --color-text-primary: #E6F1FF;
+        --color-text-secondary: #8892B0;
+        --color-text-inverted: #FFFFFF;
+        --color-accent: #64FFDA;
+        --color-accent-hover: #A7FFF6;
+        --color-accent-secondary: #58A6FF;
+        --color-accent-secondary-hover: #7BC0FF;
+        --color-border: #304A6D;
+        --color-danger: #FF6B6B;
+        --color-danger-hover: #FF8787;
+        --color-warning: #FFD166;
+        --color-success: #06D6A0;
+        --color-info: #58A6FF;
+        --color-shadow: rgba(0, 0, 0, 0.5);
+      }
+      body {
+        background-color: var(--color-primary);
+        color: var(--color-text-primary);
+        font-family: 'Inter', sans-serif;
+      }
+      /* Ensure date picker icon color adapts */
+      input[type="date"]::-webkit-calendar-picker-indicator {
+          filter: invert(var(--datepicker-invert, 0));
+      }
+      .theme-dark { --datepicker-invert: 1; }
+      .theme-ocean { --datepicker-invert: 1; }
+      .theme-light { --datepicker-invert: 0; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('service-worker.js')
+            .then(registration => {
+              console.log('ServiceWorker registration successful with scope: ', registration.scope);
+            })
+            .catch(error => {
+              console.log('ServiceWorker registration failed: ', error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

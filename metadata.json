@@ -1,0 +1,7 @@
+{
+  "name": "SharePlate",
+  "description": "A social network application to connect restaurants and individuals with surplus food to people in the community, reducing food waste and fighting hunger.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
